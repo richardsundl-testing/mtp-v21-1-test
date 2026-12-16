@@ -1,0 +1,341 @@
+{
+  "candidate": "6e91ed31fd30a3a7150427c938ace5a36b194b6d87d7cc1fd0f9b8a6fcf0d5b6",
+  "files": [
+    {
+      "path": "data/tracks.json",
+      "sizeBytes": 111353,
+      "sha256": "4ec26eb6b6684197b53cadb379afe26c776e3c421901b7e1384fced82414a1e5",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/Josh-Kerr.jpg",
+      "sizeBytes": 127475,
+      "sha256": "1320e49d4260b33e1e7d646cd58ea70b987c9789bcd2dca461a74d9900c811e4",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/London-stadium-1.jpg",
+      "sizeBytes": 471374,
+      "sha256": "91023e276246fd2fd7a0c740a71b84630f09548553bebdb6c224c72d06080b98",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/London-stadium-2.jxl",
+      "sizeBytes": 28228,
+      "sha256": "251ef88a010f2af6a14e30e4663dc2a3e4a9a619715c3510a0a187c528333eb1",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/wimbledon-park-1.webp",
+      "sizeBytes": 181952,
+      "sha256": "ba02357d13b293809ffd128b2e797ce9c7e88b461751a164ec939a742fc77a9c",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/wimbledon-park-2.jpg",
+      "sizeBytes": 64815,
+      "sha256": "baa173d5de69702daf33504111f0ada9203da884442ce31e67a4e1140e1845d6",
+      "classification": "runtime"
+    },
+    {
+      "path": "images/wimbledon-park-3.webp",
+      "sizeBytes": 890982,
+      "sha256": "e7e221642a0e06fb9f2089b91fd07db306165db5902dd927cfe33578f5edb334",
+      "classification": "runtime"
+    },
+    {
+      "path": "index.html",
+      "sizeBytes": 13956,
+      "sha256": "9e0977a3e107b129c1fb4e607e06cd11738de98f80290528e2fed76d004322e7",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/bootstrap.mjs",
+      "sizeBytes": 22530,
+      "sha256": "e601686134a45197e197acaf1de094e3789cb402ecbb1ca46a9b15f3dfe047f2",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/first-use.mjs",
+      "sizeBytes": 6124,
+      "sha256": "1440ab4b2f7f3fb0375c67cf378128ee5735d7afebba9173b3a089f844c4d7e3",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/main.mjs",
+      "sizeBytes": 1735,
+      "sha256": "8e8c927a27267464cf6cf9758862c41eef09cc90bedabd9a9d277dd183efad03",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/navigation.mjs",
+      "sizeBytes": 2946,
+      "sha256": "25ffdff121b52318dae4dd835e4d3126ed1939743eea4ce60277cf0cd9d45594",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/ordinary-runtime.mjs",
+      "sizeBytes": 5949,
+      "sha256": "9c8f4b5b0500fb7752a7367cec8cb05c0a23b9d2fbdf1bc193754acbd8b08e7c",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/readiness-barrier.mjs",
+      "sizeBytes": 2677,
+      "sha256": "61994efc289dcec295553d5d6b2e421b5523b96cf0a75cde5c6ffc5edcfc65c4",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/transfer-panel.mjs",
+      "sizeBytes": 14187,
+      "sha256": "fb0bd5046b12c2af2d21fb7a3b0f8dc37bad8c28eaac3410ba0c8b39bc1f2818",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/app/v21-sync.mjs",
+      "sizeBytes": 5362,
+      "sha256": "46c19cdb8051ced76f0f2d1810c2f84dc155c1379ed57dbb6e63084da7b1f507",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/shared/formatters.mjs",
+      "sizeBytes": 8312,
+      "sha256": "d3db64c578778218c77b4b894951caf6b381f3cfad9713dd7d25618b9fa0b774",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/shared/html-utils.mjs",
+      "sizeBytes": 187,
+      "sha256": "d77485fd78fdae1b0d2c55b3821ff25b1d1e9343bc183c86b1687bf8fc8fad05",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/shared/time-zone.mjs",
+      "sizeBytes": 15462,
+      "sha256": "e9c9e189a7140cbc1afac79ee9eef51bd200e4388eb0d90b4a248e7ef00f61d4",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/shared/uuid-v4.mjs",
+      "sizeBytes": 1435,
+      "sha256": "f95a2899bd1f9c72fccd304bff9a55d7ad1596fcda42135f9c67c020a1446f5a",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/indexeddb/v21-contract.mjs",
+      "sizeBytes": 4507,
+      "sha256": "503b2d0dfeb05673324f9eefe0954ca95b487bbc44b28ddfd0281ad7166dcc9b",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/indexeddb/v21-create.mjs",
+      "sizeBytes": 4964,
+      "sha256": "44ce7674afcbb12653e3022d74b0079cdc0b47311ee5bde4b847b45eff813cd8",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/indexeddb/v21-read.mjs",
+      "sizeBytes": 4571,
+      "sha256": "6be9683e2bf96f7473179cd56d9f7c4f4119beae5b7df70f415ab6fbb2a16579",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/indexeddb/v21-signal.mjs",
+      "sizeBytes": 541,
+      "sha256": "aa572574035b7eb6b55245838812824c9a0348588f88298222b2ee8b302d2df1",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/indexeddb/v21-write.mjs",
+      "sizeBytes": 9441,
+      "sha256": "74c113a84de310a5066dab79f833bfa4cbd3edd5c2fdffba926822592796913f",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/records/committed-cache.mjs",
+      "sizeBytes": 7068,
+      "sha256": "b36b7429520df115d3c4ebe42a15875e375aa6e0fa5540dc3717194989d74c13",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/records/dataset-revision.mjs",
+      "sizeBytes": 1097,
+      "sha256": "488acb65a9c3140291e0c425e8832452378272d83ad5d49efafbb3fd23121983",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/records/value-snapshot.mjs",
+      "sizeBytes": 8363,
+      "sha256": "092e212a4f7b30be1aa1d4a45ebdb697db3a2ebe8d95a1d4bef62ef8ac036d02",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/records/visit-record-service.mjs",
+      "sizeBytes": 29264,
+      "sha256": "8671311287cbac0d2ebf194abe9edb87c42b68fd6de5bb08f291cf412150b881",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/storage/records/write-coordinator.mjs",
+      "sizeBytes": 7988,
+      "sha256": "5c0d09d7d134008009690a9915805245d7fb8fc31bdad280411139744d0ee76d",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/tracks/catalog.mjs",
+      "sizeBytes": 3772,
+      "sha256": "8fa05a1b5f48848d1dffc74ef868d3fe18bf7d562132d333da684d9fb68f30d4",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/tracks/detail.mjs",
+      "sizeBytes": 13167,
+      "sha256": "8e16b05d5f3026bb585fcc4b81fedf992eedf3dc19112554ffe317fe1a93b8b0",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/tracks/directory.mjs",
+      "sizeBytes": 18990,
+      "sha256": "1f5fb27059d52cfa7603c7e64186b890450112d725933d663dad50006cf4a39a",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/tracks/location.mjs",
+      "sizeBytes": 10178,
+      "sha256": "df3f1b550fddba5dcf8e1cf6b3c5a227cd4ac7dc69d3d80b56fba75c2eaeb404",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/tracks/map.mjs",
+      "sizeBytes": 17403,
+      "sha256": "d4b8e0b4b80025ba7ddfc8d024135cbb27c2e6c6f7c2f5e7b2074b13a80f4084",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/vendor/temporal/jsbi.mjs",
+      "sizeBytes": 28739,
+      "sha256": "23234bea1a3dc38af4f6b1c7734fef89dc56e7d2a14753598b0e0f94fd8df1bd",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/vendor/temporal/temporal.mjs",
+      "sizeBytes": 128836,
+      "sha256": "8446bc59298a90c82b6ee8089a9fd4b6fc4551a00c27612e02616fbdd1040517",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/competition-event-domain.mjs",
+      "sizeBytes": 16632,
+      "sha256": "b069802f2a41d13c88bd5ff96ff08776a8c002761adbab1269e89aa3f296d4c9",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/competition-events.mjs",
+      "sizeBytes": 22282,
+      "sha256": "5451494efb84e7a7e4220ac133da4b62445ce97bfcf0a790eef9c08da1becec4",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/competition-timeline.mjs",
+      "sizeBytes": 3512,
+      "sha256": "b4c63ae01b9ee9e4ee0f4a1d9c88b68323a960cbf42fbbcbdc77fe03915eb777",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/edit-conflict.mjs",
+      "sizeBytes": 709,
+      "sha256": "6a3f9bebaefa3524d43bd98430464f0861033ccc435704ae43ab434bfa02a263",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/edit-record.mjs",
+      "sizeBytes": 3528,
+      "sha256": "bd257d0189cd2261851cc7f8658dae96dfcfd8d91059eb2ffa544c46f1ae0834",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/extra-run-domain.mjs",
+      "sizeBytes": 8099,
+      "sha256": "70aff6aba77e56a5a558bf7de10c7ce7e736a9b0f2fcd68c2c67e9a0eba8ec90",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/extra-running-form.mjs",
+      "sizeBytes": 5164,
+      "sha256": "dbfb9235916c0895348c39807d5d956daae705f0460c48e8ff80962893994689",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/form-commit.mjs",
+      "sizeBytes": 4655,
+      "sha256": "ebf2370d1e84e8eb9e2efd54419d61935780b7e586cdbfe553ef8ac29153baf1",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/global-time-conflict-domain.mjs",
+      "sizeBytes": 7039,
+      "sha256": "92161d5120efd1ccbe619e8efc8c4b4570d128e19cd2cab4539c9c59a8be7683",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/record-ui-api.mjs",
+      "sizeBytes": 9983,
+      "sha256": "e9330b89c1db5abe6e1e56a00f42aa6779d6e9783803c44a77cce6cf12d7314e",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/statistics.mjs",
+      "sizeBytes": 1747,
+      "sha256": "d3b74748ce125bbcbfb53d6bdcb595cc667d20e2262d929f86bcd0e53dd1a751",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/time-interval-controls.mjs",
+      "sizeBytes": 15515,
+      "sha256": "686caf78a830610296f5a3943b3638ecbf6e48f77da90bff8cb83c9a02ecff6b",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/training-time.mjs",
+      "sizeBytes": 11799,
+      "sha256": "ed02da3ff280311e18dc13f4c8078b405833a9d435c2335df740bb25d27bf3a6",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/v21-backup.mjs",
+      "sizeBytes": 5459,
+      "sha256": "0c980dfd75d0dd864cd3c04f1d366a9d88e4929de9f9f3e1bda7c3a6c157e8aa",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/visit-detail.mjs",
+      "sizeBytes": 9611,
+      "sha256": "c35047719a0701369a23c9a5c59e1453ed6686c279166fc5ceef759611edd27b",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/visit-domain.mjs",
+      "sizeBytes": 26664,
+      "sha256": "8ecb0b78af3f5cc93f9d505fbdc0c56aed85b8ea85838630739fc9eb26c85ac5",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/visit-form.mjs",
+      "sizeBytes": 32647,
+      "sha256": "d2d9dc304f7b4b5fec06b45f9407965435d1bafa336d8e3acf3d9acf7ebe40a1",
+      "classification": "runtime"
+    },
+    {
+      "path": "js/visits/visit-history.mjs",
+      "sizeBytes": 15134,
+      "sha256": "faa886638901f7ad22875afde9b9e0cde6dc391671758dbc7cc2995099fc7808",
+      "classification": "runtime"
+    },
+    {
+      "path": "styles/main.css",
+      "sizeBytes": 40652,
+      "sha256": "08f2b345c548f3e35cce3ef213fff4d6d7e74994e1af9bc10e4d65b0430839ff",
+      "classification": "runtime"
+    }
+  ]
+}
