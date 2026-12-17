@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MTP 专用测试数据库清理工具</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:36rem;padding:20px 14px 50px;background:#eef4f3;color:#163a36;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+h1{font-size:1.4rem}h2{font-size:1.05rem;margin:0 0 .65rem}small,dt{color:#496965}
+section{background:white;border-radius:16px;padding:16px;margin:12px 0}dl{margin:0}dd{margin:0 0 8px;font-weight:600}
+label{display:block;padding:10px 0}input[type=checkbox]{width:21px;height:21px;vertical-align:middle}
+input[type=text],button,a{display:block;width:100%;padding:13px;border-radius:10px;font:inherit;margin-top:10px}
+button,a{text-align:center;background:#006359;color:white;border:none;font-weight:bold}button{background:#ad2021}button:disabled{background:#e6e8ea;color:#65696d}
+input[type=text]{border:1px solid #74918c}aside{padding:12px;background:#fff0ed;color:#892018;border-radius:10px}
+[hidden]{display:none}#result{font-weight:bold}#message{margin-top:6px}
+</style></head>
+<body><small>MY TRACK PASSPORT · 仅限临时测试站</small>
+<h1>MTP 专用测试数据库清理工具</h1>
+<section><h2>环境与数据库检查</h2><dl>
+<dt>当前来源</dt><dd id="origin"></dd>
+<dt>唯一授权来源</dt><dd id="allowed"></dd>
+<dt>目标数据库</dt><dd>MyTrackPassportDB-v21</dd>
+<dt>目标库 / 其他库（初检）</dt><dd id="presence">未知 / 未知</dd>
+<dt>删除操作</dt><dd id="availability">不可用</dd></dl></section>
+<section id="safety" hidden><h2>安全确认</h2>
+<aside>永久删除上述测试来源的 MyTrackPassportDB-v21，库内所有记录都会丢失。同一来源的不同项目可能共用此库。仅当你确定全是可丢弃的测试数据时才继续。生产站不在授权范围内，其他浏览器存储不会被清除。</aside>
+<label><input type="checkbox" id="closed" autocomplete="off"> 我已关闭该测试来源的所有其他应用标签页和实例。</label>
+<label><input type="checkbox" id="discard" autocomplete="off"> 我确认库中只有可丢弃的测试数据，没有需要保留的内容。</label>
+<label>准确输入 MyTrackPassportDB-v21
+<input type="text" id="name" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<button id="remove" disabled>永久删除此测试数据库</button></section>
+<section aria-live="polite"><h2>操作状态</h2><div id="result">正在检查，请稍候</div><div id="message"></div>
+<p>删除后复核 · <span id="after">未执行</span></p>
+<a id="save" download="MTP-reset-result.json" hidden>保存操作结果 JSON</a>
+<a id="back" href="./index.html" hidden>返回原始预检</a>
+<p>必须由原预检独立显示 PASS，才可继续真机验收。</p></section>
+<script>
+'use strict';
+(()=>{
+const allowed='https://richardsundl-testing.github.io',target='MyTrackPassportDB-v21';
+const $=id=>document.getElementById(id),text=(id,s)=>{$(id).textContent=s};
+const originOK=()=>location.origin===allowed && self===top;
+const checks=()=> $('closed').checked && $('discard').checked && $('name').value===target;
+let ready=false,busy=false,url,initial;
+const evidence={origin:location.origin,target,initialPresence:null,initialCount:null,confirmed:false,request:'NOT_SENT',blocked:false,postPresence:null,postCount:null,othersPreserved:null};
+text('origin',location.origin);text('allowed',allowed);
+function update(){
+ const enabled=ready&&!busy&&originOK()&&checks();
+ $('remove').disabled=!enabled;
+ text('availability',enabled?'已可请求，仍需系统确认':ready&&!busy?'等待全部确认':'不可用');
+}
+function show(status,details){
+ text('result',status);text('message',details);update();
+ $('save').hidden=true;
+ $('back').hidden=!['RESET_SUCCESS','DATABASE_ALREADY_ABSENT'].includes(status);
+ if(!['PENDING','READY'].includes(status)){
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(new Blob([JSON.stringify({...evidence,time:new Date().toISOString(),status,details},null,2)],{type:'application/json'}));
+  $('save').href=url;$('save').hidden=false;
+ }
+}
+function deny(){ready=false;show('ORIGIN_DENIED','仅允许在指定 HTTPS 测试站独立打开，禁止操作。')}
+async function names(){
+ if(!originOK())throw Error('来源不符');
+ if(typeof globalThis.indexedDB?.databases!=='function')throw Error('不支持只读列举数据库');
+ const rows=await indexedDB.databases();
+ if(!Array.isArray(rows)||rows.some(x=>typeof x?.name!=='string'))throw Error('数据库列表不完整');
+ const list=rows.map(x=>x.name);
+ if(new Set(list).size!==list.length)throw Error('数据库列表异常');
+ return list;
+}
+function uncertain(e){ready=false;if(!originOK())return deny();show('VERIFICATION_INCONCLUSIVE','无法确认，请停止并保存结果。'+e.message)}
+function resetInputs(){$('closed').checked=$('discard').checked=false;$('name').value='';update()}
+for(const k of ['closed','discard','name'])$(k).addEventListener('input',update);
+async function inspect(){
+ resetInputs();
+ if(!originOK())return deny();
+ try{
+  initial=await names();
+  evidence.initialCount=initial.length;evidence.initialPresence=initial.includes(target);
+  text('presence',(evidence.initialPresence?'存在':'不存在')+' / '+(initial.some(n=>n!==target)?'有其他库':'无其他库'));
+  if(!evidence.initialPresence)return show('DATABASE_ALREADY_ABSENT','无需删除。其他存储如导致预检失败，请停止并反馈。');
+  if(typeof indexedDB.deleteDatabase!=='function')throw Error('删除接口不可用');
+  ready=true;$('safety').hidden=false;show('READY','请先确认数据归属，不确定时不要删除。');
+ }catch(e){uncertain(e)}
+}
+async function verify(){
+ evidence.request='SUCCESS';text('after','正在重新列举数据库');
+ try{
+  const list=await names();
+  evidence.postPresence=list.includes(target);evidence.postCount=list.length;
+  evidence.othersPreserved=initial.filter(n=>n!==target).every(n=>list.includes(n));
+  if(evidence.postPresence||!evidence.othersPreserved)throw Error('目标仍存在或其他库列表变化。');
+  text('after','目标已不存在，原有其他库名均保留');
+  show('RESET_SUCCESS','删除已完成。请保存结果，并返回原始预检。');
+ }catch(e){text('after','未能确认');uncertain(e)}
+}
+function failed(e){evidence.request='ERROR';show('ERROR','删除请求失败，请停止并保存结果。'+(e?.name||'未知错误'))}
+$('remove').onclick=async()=>{
+ if(!originOK())return deny();
+ if(!ready||busy||!checks())return;
+ busy=true;update();
+ let current;
+ try{current=await names()}catch(e){return uncertain(e)}
+ if(!originOK())return deny();
+ if(!current.includes(target)||current.length!==initial.length||!initial.every(n=>current.includes(n)))return uncertain(Error('初检后数据库列表变化。'));
+ if(!checks()||!confirm('最终确认：永久删除测试站的 MyTrackPassportDB-v21 及全部记录？此操作无法撤销。')||!checks()){
+  busy=false;resetInputs();return show('CANCELLED','已取消，未提交删除请求。');
+ }
+ evidence.confirmed=true;ready=false;$('safety').hidden=true;
+ try{
+  if(!originOK())return deny();
+  const req=indexedDB.deleteDatabase("MyTrackPassportDB-v21");
+  evidence.request='PENDING';
+  req.onblocked=()=>{evidence.blocked=true;evidence.request='BLOCKED';show('BLOCKED','其他 Safari 标签或测试应用可能仍连接。请保留此页，关闭该测试站的其他标签或实例。原请求仍在等待，连接关闭后可能自动完成，不能保证可取消。请勿刷新或再次提交。')};
+  req.onerror=()=>failed(req.error);
+  req.onsuccess=verify;
+  show('PENDING','请求已提交，请保持页面打开，勿刷新或重复操作。');
+ }catch(e){failed(e)}
+};
+addEventListener('pageshow',e=>{if(e.persisted&&!busy){ready=false;resetInputs();$('safety').hidden=true;show('VERIFICATION_INCONCLUSIVE','历史页面已失效，请重新打开工具检查。')}});
+inspect();
+})();
+</script></body></html>
